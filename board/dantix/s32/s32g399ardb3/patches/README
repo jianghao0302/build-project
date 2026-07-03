@@ -1,0 +1,3 @@
+Place kernel/uboot patches for s32g399ardb3 here.
+
+Create subdirectories like `linux/`, `uboot/`, or `linux-headers/` as needed.

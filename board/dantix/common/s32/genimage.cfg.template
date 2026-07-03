@@ -1,0 +1,52 @@
+# Common SD/eMMC image template for Dantix S32 boards.
+#
+# This keeps a layout close to the proven Yocto flow:
+# - a raw BL2/boot container written near the start of the media
+# - a dedicated FIP partition for TF-A payloads
+# - a FAT boot partition with Linux, DTBs and board firmware
+# - a Linux rootfs partition
+
+image boot.vfat {
+  vfat {
+    label = "boot"
+    files = {
+      %BOOT_FILES%
+    }
+  }
+  size = 64M
+}
+
+image sdcard.img {
+  hdimage {
+  }
+
+  partition bl2_boot1 {
+    in-partition-table = "no"
+    image = "%BL2_IMAGE1%"
+    offset = 0
+  }
+
+  partition bl2_boot2 {
+    in-partition-table = "no"
+    image = "%BL2_IMAGE2%"
+    offset = 512
+  }
+
+  partition fip {
+    partition-type = 0x83
+    image = "%FIP_IMAGE%"
+    offset = 4M
+  }
+
+  partition boot {
+    partition-type = 0x0C
+    bootable = "true"
+    image = "boot.vfat"
+    offset = 16M
+  }
+
+  partition rootfs {
+    partition-type = 0x83
+    image = "rootfs.ext2"
+  }
+}

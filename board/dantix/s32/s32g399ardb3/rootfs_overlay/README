@@ -1,0 +1,2 @@
+Add files you want copied into the target root filesystem here.
+Typical entries: boot scripts, default config files, systemd units, etc.
