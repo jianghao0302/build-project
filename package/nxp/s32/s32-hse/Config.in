@@ -1,0 +1,8 @@
+config BR2_PACKAGE_S32G_HSE
+    bool "nxp-s32g-hse (NXP S32G HSE firmware)"
+    depends on BR2_PACKAGE_NXP_S32
+    help
+      Installs HSE (Hardware Security Engine) firmware blobs for NXP S32G boards.
+
+config BR2_PACKAGE_S32G_HSE_INSTALL
+    bool

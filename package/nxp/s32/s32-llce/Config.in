@@ -1,0 +1,8 @@
+config BR2_PACKAGE_S32G_LLCE
+    bool "nxp-s32g-llce (NXP S32G LLCE firmware)"
+    depends on BR2_PACKAGE_NXP_S32
+    help
+      Installs LLCE firmware blobs for NXP S32G boards.
+
+config BR2_PACKAGE_S32G_LLCE_INSTALL
+    bool

@@ -1,0 +1,59 @@
+config BR2_PACKAGE_S32_DDR
+  bool "nxp-s32-ddr (NXP S32 DDR firmware/source)"
+  depends on BR2_PACKAGE_NXP_S32
+  default y
+  help
+    Provides DDR support for NXP S32 platforms. You can choose to
+    either install prebuilt firmware blobs or build the DDR code from
+    source. These two options are mutually exclusive: selecting the
+    firmware option will not use the sources in the 'source/' tree,
+    and selecting the source option will not install the prebuilt
+    blobs from 'firmware/'.
+
+    Regardless of which delivery method you choose, the selected
+    artifacts (firmware blobs or built output from source) are meant
+    to be consumed by the ARM Trusted Firmware (ATF) build/packaging
+    step.
+
+    Choose the target S32 family below (S32G2 or S32G3). The package
+    will install or build the files appropriate for the selected
+    family.
+
+config BR2_PACKAGE_S32_DDR_INSTALL
+  bool
+
+if BR2_PACKAGE_S32_DDR
+
+choice
+  prompt "S32 DDR delivery method"
+  default BR2_PACKAGE_S32_DDR_IMPL_FIRMWARE
+  help
+    Select whether to use prebuilt DDR firmware blobs or to build the
+    DDR implementation from source. These choices are mutually
+    exclusive and only one can be active.
+
+config BR2_PACKAGE_S32_DDR_IMPL_FIRMWARE
+  bool "Use prebuilt firmware"
+
+config BR2_PACKAGE_S32_DDR_IMPL_SOURCE
+  bool "Build DDR from source"
+
+endchoice
+
+choice BR2_PACKAGE_S32_DDR_IMPL_FIRMWARE_ECC
+  prompt "S32 DDR firmware ECC"
+  default BR2_PACKAGE_S32_DDR_IMPL_FIRMWARE_ECC_ON
+  help
+    Select whether to use prebuilt DDR firmware blobs with ECC support or
+    without ECC support. These choices are mutually exclusive and only one can be active.
+
+config BR2_PACKAGE_S32_DDR_IMPL_FIRMWARE_ECC_ON
+  bool "Use prebuilt firmware with ECC support"
+
+config BR2_PACKAGE_S32_DDR_IMPL_FIRMWARE_ECC_OFF
+  bool "Use prebuilt firmware without ECC support"
+
+endchoice
+
+endif
+

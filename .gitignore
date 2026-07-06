@@ -14,3 +14,10 @@
 *~
 *.pyc
 /br.log
+
+..config.tmp
+.config
+.config.old
+cscope*
+ncscope*
+

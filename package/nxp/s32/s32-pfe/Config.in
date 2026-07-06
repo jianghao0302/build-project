@@ -1,0 +1,8 @@
+config BR2_PACKAGE_S32G_PFE
+    bool "nxp-s32g-pfe (NXP S32G PFE firmware)"
+    depends on BR2_PACKAGE_NXP_S32
+    help
+      Installs Packet Forwarding Engine (PFE) firmware blobs for NXP S32G boards.
+
+config BR2_PACKAGE_S32G_PFE_INSTALL
+    bool

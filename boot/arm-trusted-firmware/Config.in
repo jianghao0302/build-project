@@ -235,6 +235,48 @@ config BR2_TARGET_ARM_TRUSTED_FIRMWARE_ADDITIONAL_VARIABLES
 	  Additional parameters for the ATF build
 	  E.G. 'DEBUG=1 LOG_LEVEL=20'
 
+config BR2_TARGET_ARM_TRUSTED_FIRMWARE_S32_VARIABLES
+	bool "Additional ATF build variables for S32"
+	select BR2_PACKAGE_NXP_S32
+	help
+	  Additional parameters for the ATF build
+	  to copy additional files to the output images/ directory.
+
+if BR2_TARGET_ARM_TRUSTED_FIRMWARE_S32_VARIABLES
+
+config BR2_TARGET_ARM_TRUSTED_FIRMWARE_S32_NEED_DDR
+	bool "S32 DDR Needed"
+	default y
+	select BR2_PACKAGE_NXP_S32_DDR
+	help
+	  Select this option if your ATF board configuration requires
+	  DDR firmware or DDR source code to be available. This will ensure that the
+	  S32 DDR package is built before ATF, and that the appropriate
+	  S32_DDR_DIR variable pointing to the DDR artifacts is passed
+	  when building ATF.
+
+config BR2_TARGET_ARM_TRUSTED_FIRMWARE_S32_NEED_MKIMAGE
+	bool "S32 uboot mkimage Needed"
+	default y
+	select BR2_TARGET_UBOOT
+	help
+	  Select this option if your ATF board configuration requires
+	  u-boot mkimage to be available. This will ensure that the
+	  u-boot package is built before ATF, and that the appropriate
+	  BL33 variable pointing to u-boot.bin is passed when building ATF.
+
+config BR2_TARGET_ARM_TRUSTED_FIRMWARE_S32_NEED_CFGOUT
+	bool "S32 uboot cfgout Needed"
+	default y
+	select BR2_TARGET_UBOOT
+	help
+	  Select this option if your ATF board configuration requires
+	  u-boot cfgout to be available. This will ensure that the
+	  u-boot package is built before ATF, and that the appropriate
+	  BL33 variable pointing to u-boot.bin is passed when building ATF.
+
+endif
+
 config BR2_TARGET_ARM_TRUSTED_FIRMWARE_DEBUG
 	bool "Build in debug mode"
 	help

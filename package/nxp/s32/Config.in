@@ -1,0 +1,80 @@
+menuconfig BR2_PACKAGE_NXP_S32
+    bool "NXP S32 libraries"
+    depends on BR2_arm || BR2_aarch64
+    help
+	  This option enables the NXP S32 libraries for ARM and AArch64 platforms.
+
+if BR2_PACKAGE_NXP_S32
+
+choice
+	prompt "S32 platform"
+
+config BR2_PACKAGE_NXP_S32_PLATFORM_S32G2
+	bool "s32g2"
+
+config BR2_PACKAGE_NXP_S32_PLATFORM_S32G3
+    	bool "s32g3"
+
+endchoice
+
+config BR2_PACKAGE_NXP_S32_PLATFORM
+	string
+	default "S32G2" if BR2_PACKAGE_NXP_S32_PLATFORM_S32G2
+	default "S32G3" if BR2_PACKAGE_NXP_S32_PLATFORM_S32G3
+
+choice
+	prompt "S32G2 platform series"
+	depends on BR2_PACKAGE_NXP_S32_PLATFORM_S32G2
+
+config BR2_PACKAGE_NXP_S32_PLATFORM_S32G2_S32G234M
+	bool "s32g234m"
+
+config BR2_PACKAGE_NXP_S32_PLATFORM_S32G2_S32G233A
+	bool "s32g233a"
+
+config BR2_PACKAGE_NXP_S32_PLATFORM_S32G2_S32G254A
+	bool "s32g254a"
+
+config BR2_PACKAGE_NXP_S32_PLATFORM_S32G2_S32G274A
+	bool "s32g274a"
+
+endchoice
+
+choice
+	prompt "S32G3 platform series"
+	depends on BR2_PACKAGE_NXP_S32_PLATFORM_S32G3
+
+config BR2_PACKAGE_NXP_S32_PLATFORM_S32G3_S32G378A
+	bool "s32g378a"
+
+config BR2_PACKAGE_NXP_S32_PLATFORM_S32G3_S32G379A
+	bool "s32g379a"
+
+config BR2_PACKAGE_NXP_S32_PLATFORM_S32G3_S32G398A
+	bool "s32g398a"
+
+config BR2_PACKAGE_NXP_S32_PLATFORM_S32G3_S32G399A
+    	bool "s32g399a"
+
+endchoice
+
+config BR2_PACKAGE_NXP_S32_PLATFORM
+	string
+	default "S32G234M" if BR2_PACKAGE_NXP_S32_PLATFORM_S32G2_S32G234M
+	default "S32G233A" if BR2_PACKAGE_NXP_S32_PLATFORM_S32G2_S32G233A
+	default "S32G254A" if BR2_PACKAGE_NXP_S32_PLATFORM_S32G2_S32G254A
+	default "S32G274A" if BR2_PACKAGE_NXP_S32_PLATFORM_S32G2_S32G274A
+	default "S32G378A" if BR2_PACKAGE_NXP_S32_PLATFORM_S32G3_S32G378A
+	default "S32G379A" if BR2_PACKAGE_NXP_S32_PLATFORM_S32G3_S32G379A
+	default "S32G398A" if BR2_PACKAGE_NXP_S32_PLATFORM_S32G3_S32G398A
+	default "S32G399A" if BR2_PACKAGE_NXP_S32_PLATFORM_S32G3_S32G399A
+
+
+source "package/nxp/s32/s32-ddr/Config.in"
+source "package/nxp/s32/s32-pfe/Config.in"
+source "package/nxp/s32/s32-llce/Config.in"
+source "package/nxp/s32/s32-ipcf/Config.in"
+source "package/nxp/s32/s32-hse/Config.in"
+
+endif
+

@@ -2911,4 +2911,8 @@ menu "Text editors and viewers"
 	source "package/vim/Config.in"
 endmenu
 
+menu "Chip Manufacturers Support Features"
+	source "package/nxp/Config.in"
+endmenu
+
 endmenu
