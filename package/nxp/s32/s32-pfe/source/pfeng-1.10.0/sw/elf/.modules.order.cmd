@@ -1,0 +1,1 @@
+savedcmd_/home/work/build-code/build-project/package/nxp/s32/s32-pfe/source/pfeng-1.10.0/sw/elf/modules.order := {   echo /home/work/build-code/build-project/package/nxp/s32/s32-pfe/source/pfeng-1.10.0/sw/elf/_dummy.o; :; } > /home/work/build-code/build-project/package/nxp/s32/s32-pfe/source/pfeng-1.10.0/sw/elf/modules.order

@@ -1,0 +1,1 @@
+savedcmd_/home/work/build-code/build-project/package/nxp/s32/s32-pfe/source/pfeng-1.10.0/sw/oal/Module.symvers :=  scripts/mod/modpost -M    -w    -o /home/work/build-code/build-project/package/nxp/s32/s32-pfe/source/pfeng-1.10.0/sw/oal/Module.symvers -T /home/work/build-code/build-project/package/nxp/s32/s32-pfe/source/pfeng-1.10.0/sw/oal/modules.order -i Module.symvers -e 

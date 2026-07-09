@@ -1,8 +1,65 @@
-config BR2_PACKAGE_S32G_PFE
-    bool "nxp-s32g-pfe (NXP S32G PFE firmware)"
-    depends on BR2_PACKAGE_NXP_S32
-    help
-      Installs Packet Forwarding Engine (PFE) firmware blobs for NXP S32G boards.
+config BR2_PACKAGE_S32_PFE
+	bool "nxp-s32g-pfe"
+	depends on BR2_PACKAGE_NXP_S32
+	help
+	  Installs Packet Forwarding Engine (PFE) for NXP S32G boards.
 
-config BR2_PACKAGE_S32G_PFE_INSTALL
-    bool
+
+if BR2_PACKAGE_S32_PFE
+
+choice
+	prompt "S32 PFE Firmware Version"
+	default BR2_PACKAGE_S32_PFE_FW_VERSION_1_12_0
+	help
+	  Select the version of the PFE firmware to be installed. The firmware is
+	  installed in /lib/firmware/nxp/s32g/pfe.
+
+config BR2_PACKAGE_S32_PFE_FW_VERSION_1_12_0
+	bool "1.12.0"
+
+config BR2_PACKAGE_S32_PFE_FW_VERSION_1_11_0
+	bool "1.11.0"
+
+endchoice
+
+config BR2_PACKAGE_S32_PFE_FW_VERSION
+	string
+	default "1.12.0" if BR2_PACKAGE_S32_PFE_FW_VERSION_1_12_0
+	default "1.11.0" if BR2_PACKAGE_S32_PFE_FW_VERSION_1_11_0
+
+config BR2_PACKAGE_S32_PFE_SOURCE_TAR
+	string "pfeng source code tar"
+	help
+	  Specify the name of the PFE firmware source tarball. The tarball should be placed
+	  in the dl/ directory.
+
+# Driver mode: the device-tree compatible differs between master and slave
+choice
+	prompt "PFE driver mode"
+	default BR2_PACKAGE_S32_PFE_MODE_STANDALONE
+	help
+		Select whether the PFE driver is built/configured as a Master
+		(standalone) driveror a Dual build supporting both roles. This
+		maps to the device-tree compatible values
+		(nxp,s32g-pfe for Master, nxp,s32g-pfe-slave for Slave).
+
+config BR2_PACKAGE_S32_PFE_MODE_STANDALONE
+	bool "Standalone Mode"
+
+config BR2_PACKAGE_S32_PFE_MODE_MASTER_SLAVE
+	bool "Master-Slave Mode"
+
+endchoice
+
+config BR2_PACKAGE_S32_PFE_STRIP
+	bool "Strip Debug Symbol"
+	help
+	  The drivers produced by the standalone build contain debug information by default.
+	  If there is no need the debug symbols can be stripped and thus sizes of the driver
+	  files can be reduced significantly.
+
+	  To strip debug symbols, run:
+	  # aarch64-linux-gnu-strip --strip-debug pfeng.ko
+	  # aarch64-linux-gnu-strip --strip-debug pfeng-slave.ko
+
+endif
