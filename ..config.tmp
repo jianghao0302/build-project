@@ -181,6 +181,13 @@ deps_config := \
 	fs/btrfs/Config.in \
 	fs/axfs/Config.in \
 	fs/Config.in \
+	package/nxp/s32/s32-hse/Config.in \
+	package/nxp/s32/s32-ipcf/Config.in \
+	package/nxp/s32/s32-llce/Config.in \
+	package/nxp/s32/s32-pfe/Config.in \
+	package/nxp/s32/s32-ddr/Config.in \
+	package/nxp/s32/Config.in \
+	package/nxp/Config.in \
 	package/vim/Config.in \
 	package/uemacs/Config.in \
 	package/nano/Config.in \
@@ -3367,7 +3374,7 @@ endif
 ifneq "$(HOSTARCH)" "x86_64"
 /home/work/build-code/build-project/output/build/buildroot-config/auto.conf: FORCE
 endif
-ifneq "$(BR2_VERSION_FULL)" "2025.02.15"
+ifneq "$(BR2_VERSION_FULL)" "-g69ed5aee-dirty"
 /home/work/build-code/build-project/output/build/buildroot-config/auto.conf: FORCE
 endif
 ifneq "$(BR2_HIDE_SECONDARY_TARGET_OPTIONS)" "n"

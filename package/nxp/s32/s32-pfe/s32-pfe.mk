@@ -9,7 +9,7 @@ S32_PFE_LICENSE = Proprietary
 
 # S32_PFE_SOURCE = $(S32_PFE_SITE)/source/$(call qstrip,$(BR2_PACKAGE_S32_PFE_SOURCE_TAR))
 
-S32_PFE_FW_DIR = $(S32_PFE_SITE)/firmware
+S32_PFE_FW_DIR = $(TOPDIR)/package/nxp/s32/s32-pfe/firmware
 S32_PFE_FW_VERSION = $(call qstrip,$(BR2_PACKAGE_S32_PFE_FW_VERSION))
 S32_PFE_FW_CLASS = $(S32_PFE_FW_DIR)/$(S32_PFE_FW_VERSION)/s32g_pfe_class.fw
 S32_PFE_FW_UTIL = $(S32_PFE_FW_DIR)/$(S32_PFE_FW_VERSION)/s32g_pfe_util.fw
@@ -37,6 +37,12 @@ S32_PFE_MAKE_SLAVE_OPTS = $(S32_PFE_MAKE_OPTS) \
 								PFE_CFG_MULTI_INSTANCE_SUPPORT=1 \
 								PFE_CFG_PFE_MASTER=0
 
+define S32_PFE_DRV_CLEAN
+	rm -rf $(S32_PFE_DRIVER_INSTALL_DIR)
+	$(MAKE) $(S32_PFE_MAKE_OPTS) -C $(@D)/$(S32_PFE_SUBDIR) drv-clean || true
+endef
+S32_PFE_PRE_BUILD_HOOKS += S32_PFE_DRV_CLEAN
+
 ifeq ($(BR2_PACKAGE_S32_PFE_MODE_MASTER_SLAVE),y)
 define S32_PFE_BUILD_CMDS
 	$(MAKE) $(S32_PFE_MAKE_MASTER_OPTS) -C $(@D)/$(S32_PFE_SUBDIR) all || true
@@ -61,4 +67,3 @@ define S32_PFE_INSTALL_TARGET_CMDS
 endef
 
 $(eval $(generic-package))
-

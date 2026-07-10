@@ -17,17 +17,11 @@ board_dir()
 
 boot_firmware()
 {
-    local bdir pfe_files pfe_file files_list
+    local pfe_file files_list
 
-    bdir="$(board_dir)"
-
-    if compgen -G "${bdir}/firmware/pfe/*" > /dev/null; then
-        cp -f ${bdir}/firmware/pfe/* "${BINARIES_DIR}/"
-    fi
-
-    # build a quoted, comma-separated files list for genimage use
-    if compgen -G "${bdir}/firmware/pfe/*" > /dev/null; then
-        for pfe_file in "${bdir}"/firmware/pfe/*; do
+    # Use class firmware already staged in BINARIES_DIR; do not copy from board
+    if compgen -G "${BINARIES_DIR}/*class*.fw" > /dev/null; then
+        for pfe_file in "${BINARIES_DIR}"/*class*.fw; do
             files_list+=("\"$(basename "${pfe_file}")\"")
         done
     fi
