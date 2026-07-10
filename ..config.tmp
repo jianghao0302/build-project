@@ -3374,7 +3374,7 @@ endif
 ifneq "$(HOSTARCH)" "x86_64"
 /home/work/build-code/build-project/output/build/buildroot-config/auto.conf: FORCE
 endif
-ifneq "$(BR2_VERSION_FULL)" "-g69ed5aee-dirty"
+ifneq "$(BR2_VERSION_FULL)" "-g6e80bfab-dirty"
 /home/work/build-code/build-project/output/build/buildroot-config/auto.conf: FORCE
 endif
 ifneq "$(BR2_HIDE_SECONDARY_TARGET_OPTIONS)" "n"
