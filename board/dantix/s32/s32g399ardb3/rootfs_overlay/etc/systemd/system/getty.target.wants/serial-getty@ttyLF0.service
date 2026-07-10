@@ -1,1 +1,1 @@
-/usr/lib/systemd/system/serial-getty@.service
+../serial-getty@ttyLF0.service

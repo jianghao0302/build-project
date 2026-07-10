@@ -1,0 +1,23 @@
+[Unit]
+Description=Serial Getty on ttyLF0
+Documentation=man:agetty(8) man:systemd-getty-generator(8)
+After=systemd-user-sessions.service plymouth-quit-wait.service
+Before=getty.target
+IgnoreOnIsolate=yes
+Conflicts=getty@ttyLF0.service
+ConditionPathExists=/dev/ttyLF0
+
+[Service]
+ExecStart=-/sbin/agetty --keep-baud 115200,57600,38400,9600 /dev/ttyLF0 $TERM
+Type=idle
+Restart=always
+UtmpIdentifier=ttyLF0
+TTYPath=/dev/ttyLF0
+TTYReset=yes
+TTYVHangup=yes
+KillMode=process
+IgnoreSIGPIPE=no
+SendSIGHUP=yes
+
+[Install]
+WantedBy=getty.target
