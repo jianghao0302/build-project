@@ -1,0 +1,10 @@
+## Static network configuration example for interface 'end0'
+## Edit Address/Gateway/DNS to match your network before use
+
+[Match]
+Name=end0
+
+[Network]
+Address=192.168.1.50/24
+Gateway=192.168.1.1
+DNS=8.8.8.8
