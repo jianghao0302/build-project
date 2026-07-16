@@ -1,0 +1,52 @@
+config BR2_PACKAGE_SJA1110
+	bool "sja1110"
+	help
+	  NXP SJA1110 support: firmware and optional out-of-tree kernel module.
+
+if BR2_PACKAGE_SJA1110
+
+# choice 
+#     prompt "SJA1110 version"
+#     default BR2_PACKAGE_SJA1110_GIT
+#     help
+#         Select the source of the SJA1110 source code. 
+
+# config BR2_PACKAGE_SJA1110_TARBALL
+#     bool "source code tar"
+#     help
+#       Specify the name of the SJA1110 firmware source tarball. The tarball should be placed
+#       in the dl/ directory.
+
+# config BR2_PACKAGE_SJA1110_GIT
+#     bool "git repository"
+#     help
+#       Specify the URL of the SJA1110 firmware git repository. The source will be cloned
+#       from this repository.
+
+# endchoice
+
+# if BR2_PACKAGE_SJA1110_TARBALL
+
+# config BR2_PACKAGE_SJA1110_TAR_LOCATION
+#     string "URL of sja1110 tarball"
+
+# endif
+
+# if BR2_PACKAGE_SJA1110_GIT
+
+# config BR2_PACKAGE_SJA1110_REPO_URL
+# 	string "URL of sja1110 repository"
+# 	help
+#       Specify the URL of the SJA1110 firmware git repository. The source will be cloned
+#       from this repository. This option is only available if "git repository" is selected
+#       as the source of the SJA1110 source code.
+      
+# config BR2_PACKAGE_SJA1110_REPO_VERSION
+#     string "Version of sja1110 repository"
+#     help
+#       Revision to use in the typical format used by Git
+#       E.G. a sha id, a tag, ..
+# endif
+
+endif
+

@@ -1,0 +1,10 @@
+menuconfig BR2_PACKAGE_NXP_NET
+    bool "NXP Net SOC"
+    help
+	  This option enables the NXP Net SOC.
+
+if BR2_PACKAGE_NXP_NET
+
+source "package/nxp/nxp-net/sja1110/Config.in"
+
+endif

@@ -1,0 +1,12 @@
+[Unit]
+Description=Precision Time Protocol daemon for %i
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/sbin/ptp4l -i %i -f /etc/linuxptp.cfg
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
