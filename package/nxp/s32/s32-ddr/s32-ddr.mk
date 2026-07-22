@@ -6,12 +6,12 @@ S32_DDR_VERSION = 1.0
 S32_DDR_LICENSE = Proprietary
 S32_DDR_SITE_METHOD = local
 
-ifeq ($(call qstrip,$(BR2_PACKAGE_NXP_S32_PLATFORM)),S32G2)
+ifeq ($(call qstrip,$(BR2_PACKAGE_NXP_S32_MAIN_PLATFORM)),S32G2)
 S32_DDR_ROOT_DIR = $(TOPDIR)/package/nxp/s32/s32-ddr/s32g2
-else ifeq ($(call qstrip,$(BR2_PACKAGE_NXP_S32_PLATFORM)),S32G3)
+else ifeq ($(call qstrip,$(BR2_PACKAGE_NXP_S32_MAIN_PLATFORM)),S32G3)
 S32_DDR_ROOT_DIR = $(TOPDIR)/package/nxp/s32/s32-ddr/s32g3
 else
-$(error Unsupported S32 platform: $(BR2_PACKAGE_NXP_S32_PLATFORM))
+$(error Unsupported S32 platform: $(BR2_PACKAGE_NXP_S32_MAIN_PLATFORM))
 endif
 
 ifeq ($(BR2_PACKAGE_S32_DDR_IMPL_FIRMWARE), y)

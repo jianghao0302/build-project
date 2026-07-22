@@ -49,4 +49,3 @@ if BR2_PACKAGE_SJA1110
 # endif
 
 endif
-

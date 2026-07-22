@@ -1,8 +1,56 @@
-config BR2_PACKAGE_S32G_LLCE
-    bool "nxp-s32g-llce (NXP S32G LLCE firmware)"
+config BR2_PACKAGE_S32_LLCE
+    bool "nxp-s32-llce (NXP S32G LLCE firmware)"
     depends on BR2_PACKAGE_NXP_S32
     help
-      Installs LLCE firmware blobs for NXP S32G boards.
+      Installs LLCE firmware blobs and optional kernel fragments for NXP S32G boards.
 
-config BR2_PACKAGE_S32G_LLCE_INSTALL
-    bool
+if BR2_PACKAGE_S32_LLCE
+
+choice 
+    prompt "LLCE firmware version"
+    default BR2_PACKAGE_S32_LLCE_FW_VERSION_1_0_11
+    help
+      Select the version of the LLCE firmware to be installed. The firmware is
+      installed in /lib/firmware.
+
+config BR2_PACKAGE_S32_LLCE_FW_VERSION_1_0_11
+    bool "1.0.11"
+
+config BR2_PACKAGE_S32_LLCE_FW_VERSION_1_0_0
+    bool "1.0.0"
+
+endchoice
+
+config BR2_PACKAGE_S32_LLCE_FW_VERSION
+    string
+    default "1.0.11" if BR2_PACKAGE_S32_LLCE_FW_VERSION_1_0_11
+    default "1.0.0" if BR2_PACKAGE_S32_LLCE_FW_VERSION_1_0_0
+
+config BR2_PACKAGE_S32_LLCE_CAN
+    bool "Enable LLCE CAN support"
+    help
+      Enable the LLCE CAN controller support (adds kernel fragments and userspace helpers).
+
+config BR2_PACKAGE_S32_LLCE_CAN_MULTHOST
+    bool "Enable LLCE CAN multihost support"
+    help
+      Enable the LLCE CAN multi-host variant. Mutually exclusive with single-host CAN.
+
+config BR2_PACKAGE_S32_LLCE_LOGGER
+    bool "Enable LLCE logger support"
+    help
+      Enable LLCE logging support (kernel fragments and modules).
+
+config BR2_PACKAGE_S32_LLCE_FWLOAD
+    bool "Install LLCE firmware"
+    help
+      When enabled, the LLCE firmware binaries (dte.bin, frpe.bin, ppe_*.bin) will be
+      installed under /lib/firmware.
+
+config BR2_PACKAGE_S32_LLCE_LINFLEX
+    bool "Enable LLCE LIN/FLEX support"
+
+config BR2_PACKAGE_S32_LLCE_LPSPI
+    bool "Enable LLCE LPSPI support"
+
+endif

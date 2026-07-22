@@ -1,8 +1,49 @@
-config BR2_PACKAGE_S32G_IPCF
-    bool "nxp-s32g-ipcf (NXP S32G IPCF firmware)"
+config BR2_PACKAGE_S32_IPCF
+    bool "nxp-s32-ipcf (NXP S32 IPCF)"
     depends on BR2_PACKAGE_NXP_S32
     help
       Installs IPCF firmware blobs for NXP S32G boards.
 
-config BR2_PACKAGE_S32G_IPCF_INSTALL
-    bool
+if BR2_PACKAGE_S32_IPCF
+
+choice 
+    prompt "IPCF SW version"
+    default BR2_PACKAGE_S32_IPCF_SW_VERSION_4_11_0
+    help
+        Select the version of the IPCF driver to be installed. 
+
+config BR2_PACKAGE_S32_IPCF_SW_VERSION_4_11_0
+    bool "4.11.0"
+
+config BR2_PACKAGE_S32_IPCF_SW_VERSION_4_10_0
+    bool "4.10.0"
+
+endchoice
+
+config BR2_PACKAGE_S32_IPCF_SW_VERSION
+    string
+    default "4.11.0" if BR2_PACKAGE_S32_IPCF_SW_VERSION_4_11_0
+    default "4.10.0" if BR2_PACKAGE_S32_IPCF_SW_VERSION_4_10_0
+
+choice 
+    prompt "IPCF Instance Selection"
+    default BR2_PACKAGE_S32_IPCF_BOTH_INSTANCE
+    help
+        Select the IPCF instance to be installed. 
+
+config BR2_PACKAGE_S32_IPCF_BOTH_INSTANCE
+    bool "both single and multi instance"
+
+config BR2_PACKAGE_S32_IPCF_SINGLE_INSTANCE
+    bool "Single Instance"
+    help
+        Select this option to install a single instance of IPCF.
+
+config BR2_PACKAGE_S32_IPCF_MULTI_INSTANCE
+    bool "Multi Instance"
+    help
+        Select this option to install multiple instances of IPCF.
+
+endchoice
+
+endif

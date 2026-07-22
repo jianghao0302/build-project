@@ -15,7 +15,7 @@ S32_PFE_FW_CLASS = $(S32_PFE_FW_DIR)/$(S32_PFE_FW_VERSION)/s32g_pfe_class.fw
 S32_PFE_FW_UTIL = $(S32_PFE_FW_DIR)/$(S32_PFE_FW_VERSION)/s32g_pfe_util.fw
 
 S32_PFE_DRIVER_INSTALL_DIR = \
-	$(TARGET_DIR)/lib/modules/$(shell $(MAKE) -s -C $(LINUX_DIR) kernelrelease)/kernel/drivers/net/ethernet/nxp/pfe
+	$(TARGET_DIR)/lib/modules/$(shell $(MAKE) -s -C $(LINUX_DIR) kernelrelease)/kernel/drivers/net/ethernet/pfe
 
 # helper: compute PLATFORM from TARGET_CROSS basename (strip trailing dash)
 S32_PFE_PLATFORM = $(patsubst %-,%,$(notdir $(TARGET_CROSS)))

@@ -1,4 +1,6 @@
 menu "NXP Vendor Features"
+
     source "package/nxp/s32/Config.in"
     source "package/nxp/nxp-net/Config.in"
+
 endmenu
