@@ -1,0 +1,10 @@
+config BR2_PACKAGE_PKCS11_HSE
+    bool "pkcs11-hse (NXP HSE PKCS#11 module)"
+    depends on BR2_PACKAGE_NXP_S32
+    help
+      PKCS#11 module that provides access to the NXP Hardware Security
+      Engine (HSE). This package builds the PKCS#11 provider that uses
+      the HSE firmware/interface to perform crypto operations.
+
+      The upstream repository is: https://github.com/nxp-auto-linux/pkcs11-hse
+

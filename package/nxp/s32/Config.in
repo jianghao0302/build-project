@@ -75,6 +75,7 @@ source "package/nxp/s32/s32-pfe/Config.in"
 source "package/nxp/s32/s32-llce/Config.in"
 source "package/nxp/s32/s32-ipcf/Config.in"
 source "package/nxp/s32/s32-hse/Config.in"
+source "package/nxp/s32/pkcs11-hse/Config.in"
 
 endif
 

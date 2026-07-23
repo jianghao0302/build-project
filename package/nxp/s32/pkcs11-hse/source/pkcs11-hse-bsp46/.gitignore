@@ -1,0 +1,9 @@
+examples/*
+!examples/*/*.c
+!examples/*/*.h
+!examples/*/*.md
+!examples/*/Makefile
+*.so*
+libhse/obj
+libpkcs/obj
+out/*
