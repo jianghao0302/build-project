@@ -1,8 +1,138 @@
-config BR2_PACKAGE_S32G_HSE
-    bool "nxp-s32g-hse (NXP S32G HSE firmware)"
+config BR2_PACKAGE_S32_HSE
+    bool "NXP S32 HSE (Hardware Security Engine)"
     depends on BR2_PACKAGE_NXP_S32
     help
-      Installs HSE (Hardware Security Engine) firmware blobs for NXP S32G boards.
+      Installs HSE (Hardware Security Engine) blobs for NXP S32 boards.
 
-config BR2_PACKAGE_S32G_HSE_INSTALL
-    bool
+if BR2_PACKAGE_S32_HSE
+
+choice
+    prompt "HSE version"
+    default BR2_PACKAGE_S32_HSE_VERSION_0_2_86_0
+    help
+      Select the version of the HSE firmware to be installed. The firmware is
+      installed in /lib/firmware.
+
+config BR2_PACKAGE_S32_HSE_VERSION_0_2_86_0
+    bool "0.2.86"
+
+config BR2_PACKAGE_S32_HSE_VERSION_0_2_64_0
+    bool "0.2.64"
+
+config BR2_PACKAGE_S32_HSE_VERSION_0_2_51_0
+    bool "0.2.51"
+
+endchoice
+
+config BR2_PACKAGE_S32_HSE_VERSION
+    string
+    default "0_2_86_0" if BR2_PACKAGE_S32_HSE_VERSION_0_2_86_0
+    default "0_2_64_0" if BR2_PACKAGE_S32_HSE_VERSION_0_2_64_0
+    default "0_2_51_0" if BR2_PACKAGE_S32_HSE_VERSION_0_2_51_0
+
+config BR2_PACKAGE_S32_HSE_SECBOOT
+    bool "HSE Secure Boot"
+    select BR2_PACKAGE_PKCS11_HSE
+    help
+      Enabling HSE Secure Boot in the buildroot will automatically enable PKCS11 Support & 
+      HSE Linux Driver as well. A maximum of five RSA key pairs can be generated for the BL 
+      images and DDR Firmware. The public keys and the script are stored in the rootfs, in 
+      /etc/keys/secboot directory. If you want to use specific private keys and/or specific
+      HSE key handles, you can set them in conf/local.conf file as follows:
+
+        RSA_PRIV_BL2 = "/path/to/bl2_private_key.pem"
+        RSA_PRIV_BL31 = "/path/to/bl31_private_key.pem"
+        RSA_PRIV_BL32 = "/path/to/bl32_private_key.pem" (used only if optee is present in DISTRO_FEATURES)
+        RSA_PRIV_BL33 = "/path/to/bl33_private_key.pem"
+        RSA_PRIV_DDRFW = "/path/to/ddrfw_private_key.pem"
+        BL2_HANDLE = "0x010700"
+        BL31_HANDLE = "0x010500"
+        BL32_HANDLE = "0x010501"
+        BL33_HANDLE = "0x010502"
+        DDRFW_HANDLE = "0x010503"
+
+      All key variables must be valid paths to existing RSA private keys or paths where you want the 
+      TF-A to generate RSA private keys at compile time. The RSA public keys that are installed in the rootfs 
+      are extracted from these keys. The HSE key handles must be valid key handles corresponding to the HSE NVM 
+      key catalog format defined at examples/hse-secboot/keys-config.h. By default, all authenticated images 
+      use the BL2 image's private key and HSE key handle (0x010700 - NVM catalog, group 7, slot 0).
+
+if BR2_PACKAGE_S32_HSE_SECBOOT
+
+config BR2_PACKAGE_S32_HSE_RSA_PRIV_BL2
+    string "Path to BL2 RSA private key"
+    help
+      Specify the path to the RSA private key for signing the BL2 image. If not specified, a new key will be generated.
+
+config BR2_PACKAGE_S32_HSE_RSA_PRIV_BL31
+    string "Path to BL31 RSA private key"
+    help
+      Specify the path to the RSA private key for signing the BL31 image. If not specified, a new key will be generated.
+
+config BR2_PACKAGE_S32_HSE_RSA_PRIV_BL32
+    string "Path to BL32 RSA private key"
+    help
+      Specify the path to the RSA private key for signing the BL32 image. If not specified, a new key will be generated.
+
+config BR2_PACKAGE_S32_HSE_RSA_PRIV_BL33
+    string "Path to BL33 RSA private key"
+    help
+      Specify the path to the RSA private key for signing the BL33 image. If not specified, a new key will be generated.
+
+config BR2_PACKAGE_S32_HSE_RSA_PRIV_DDRFW
+    string "Path to DDR Firmware RSA private key"
+    help
+      Specify the path to the RSA private key for signing the DDR Firmware image. If not specified, a new key will be generated.
+
+config BR2_PACKAGE_S32_HSE_BL2_HANDLE
+    string "HSE key handle for BL2"
+    default 0x010700
+    help
+      Specify the HSE key handle for the BL2 image. The default is 0x010700.
+
+config BR2_PACKAGE_S32_HSE_BL31_HANDLE
+    string "HSE key handle for BL31"
+    default 0x010500
+    help
+      Specify the HSE key handle for the BL31 image. The default is 0x010500.
+
+config BR2_PACKAGE_S32_HSE_BL32_HANDLE
+    string "HSE key handle for BL32"
+    default 0x010501
+    help
+      Specify the HSE key handle for the BL32 image. The default is 0x010501.
+
+config BR2_PACKAGE_S32_HSE_BL33_HANDLE
+    string "HSE key handle for BL33"
+    default 0x010502
+    help
+      Specify the HSE key handle for the BL33 image. The default is 0x010502.
+
+config BR2_PACKAGE_S32_HSE_DDRFW_HANDLE
+    string "HSE key handle for DDR Firmware"
+    default 0x010503
+    help
+      Specify the HSE key handle for the DDR Firmware image. The default is 0x010503.
+
+endif
+
+config BR2_PACKAGE_S32_HSE_RPSECBOOT
+    bool "Rollback Protected SECBoot"
+    select BR2_PACKAGE_S32_HSE_SECBOOT
+    help
+      Enabling Rollback Protected SECBoot Support will automatically enable Normal SECBoot Support 
+      and will update the secure boot activation script to include the generation of the HSE Monotonic 
+      Counter table. A symmetric key is used to write the Monotonic Counter table in the RPMB partition 
+      of the eMMC. The symmetric key is stored in the eMMC controller and in a NVM HSE key catalog slot. 
+      If you want to use specific non-volatile counter values for the BL images and DDR Firmware, a specific 
+      base address for the HSE Monotonic Counter table in the RPMB partition or a specific HSE key handle 
+      for the symmetric key used to access this partition, you can set them as follows:
+
+        DDRFW_NVCTR = "0"
+        BL31_NVCTR = "1"
+        BL32_NVCTR = "4"
+        BL33_NVCTR = "16"
+        HSE_CNT_TABLE_ADDR = "0x0"
+        RPMB_HANDLE = "0x010200"
+
+endif
